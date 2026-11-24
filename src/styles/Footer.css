@@ -1,65 +1,158 @@
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-  padding: 60px 8%;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  gap: 30px;
-  color: #777;
+.site-footer {
+  padding: 52px clamp(20px, 7vw, 100px) 22px;
+  color: #9aa8b8;
+  background: #0b0f16;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
 }
 
-footer strong {
-  display: block;
-  color: #fff;
-  font-size: 14px;
-  margin-bottom: 8px;
+.site-footer-inner {
+  width: min(100%, 1240px);
+  margin: 0 auto;
 }
 
-footer span {
-  font-size: 12px;
-}
-
-.socials {
+.site-footer-main {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding-bottom: 36px;
+}
+
+.footer-brand-block {
+  min-width: 0;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-status-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border: 1px solid #00f5ff;
+  border-radius: 50%;
+  background: #00f5ff;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.55);
+}
+
+.footer-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-brand-copy strong {
+  color: #00f5ff;
+  font: 600 18px "Space Grotesk", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.footer-brand-copy span {
+  color: #849495;
+  font: 9px "JetBrains Mono", monospace;
+  letter-spacing: 0.12em;
+}
+
+.footer-description {
+  max-width: 360px;
+  margin: 14px 0 0 20px;
+  color: #849495;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.site-footer .socials {
+  display: grid;
+  grid-template-columns: repeat(4, 42px);
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.site-footer .socials a {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
   justify-content: center;
-  gap: 25px;
+  padding: 0;
+  color: #c4d0dc;
+  background: #111722;
+  border: 1px solid #27313e;
+  border-radius: 8px;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
 }
 
-.socials a {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.site-footer .socials img {
+  display: block;
+  width: 18px;
+  height: 18px;
 }
 
-.socials a:hover {
-  color: #d4af37;
+.site-footer .socials a:hover,
+.site-footer .socials a:focus-visible {
+  color: #e9feff;
+  background: #17212b;
+  border-color: #00b8c4;
+  transform: translateY(-2px);
 }
 
-footer p {
-  text-align: right;
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.site-footer .footer-bottom p {
+  margin: 0;
+  color: #657384;
   font-size: 11px;
+  line-height: 1.5;
 }
 
-@media (max-width: 900px) {
-  footer {
-    grid-template-columns: 1fr;
-    text-align: center;
+.footer-bottom > a {
+  color: #849495;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footer-bottom > a:hover,
+.footer-bottom > a:focus-visible {
+  color: #00f5ff;
+}
+
+@media (max-width: 760px) {
+  .site-footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
   }
 
-  footer p {
-    text-align: center;
-  }
-
-  .socials {
-    justify-content: center;
+  .site-footer .socials {
+    justify-content: flex-start;
   }
 }
 
-@media (max-width: 600px) {
-  footer {
-    padding: 50px 5%;
+@media (max-width: 480px) {
+  .site-footer {
+    padding: 40px 18px 20px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
   }
 }

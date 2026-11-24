@@ -1,9 +1,35 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import me from "../assets/me.png";
-import soldadoLogo from "../assets/20251121_065728.png";
-import soldadoMark from "../assets/20251121_0657281.png";
+import soldyShopScreenshot from "../assets/sldy-shop.png";
+import brand1 from "../assets/Designs/brands/PSX_20260328_081914.jpg.jpeg";
+import brand2 from "../assets/Designs/brands/PSX_20260402_105548.jpg.jpeg";
+import brand3 from "../assets/Designs/brands/PSX_20260513_215922.jpg.jpeg";
+import brand4 from "../assets/Designs/brands/PSX_20260516_081358.jpg.jpeg";
+import flyer1 from "../assets/Designs/flyer/PSX_20260404_141946.jpg.jpeg";
+import flyer2 from "../assets/Designs/flyer/PSX_20260405_080422.jpg.jpeg";
+import flyer3 from "../assets/Designs/flyer/PSX_20260423_070637.jpg.jpeg";
+import flyer4 from "../assets/Designs/flyer/PSX_20260506_011903.jpg.jpeg";
+import flyer5 from "../assets/Designs/flyer/PSX_20260607_164730.jpg.jpeg";
+import flyer6 from "../assets/Designs/flyer/PSX_20261108_073404.jpg.jpeg";
+import flyer7 from "../assets/Designs/flyer/PSX_20261115_073926.png";
+import flyer8 from "../assets/Designs/flyer/Screenshot_20251127-192448_1.jpg.jpeg";
+import logo1 from "../assets/Designs/logos/20251001_203015.jpg.jpeg";
+import logo2 from "../assets/Designs/logos/20251121_065701.jpg.jpeg";
+import logo3 from "../assets/Designs/logos/20251128_101220.jpg.jpeg";
+import logo4 from "../assets/Designs/logos/20260212_055944.png";
+import logo5 from "../assets/Designs/logos/20261008_062711.jpg.jpeg";
+import logo6 from "../assets/Designs/logos/20261012_055004.png";
+import poster1 from "../assets/Designs/posters/PSX_20260304_174904.jpg.jpeg";
+import poster2 from "../assets/Designs/posters/PSX_20260401_091558.jpg.jpeg";
+import poster3 from "../assets/Designs/posters/PSX_20260418_201455.jpg.jpeg";
+import poster4 from "../assets/Designs/posters/PSX_20260430_091135.jpg.jpeg";
+import poster5 from "../assets/Designs/posters/PSX_20260508_070700.jpg.jpeg";
+import poster6 from "../assets/Designs/posters/PSX_20261106_040911.jpg.jpeg";
 import "../styles/Home.css";
+
+const gmailComposeUrl =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=kisimoniaubain%40gmail.com";
 
 const skills = [
   [
@@ -112,6 +138,7 @@ const projects = [
     "A home-focused shopping experience that combines product discovery with a clean, welcoming interface.",
     "React / E-commerce / CSS",
     "https://soldyhomeshop.onrender.com",
+    soldyShopScreenshot,
   ],
   [
     "05",
@@ -123,55 +150,39 @@ const projects = [
   ],
   [
     "06",
-    "SOCIAL PLATFORM",
-    "Topline",
-    "A modern social media platform interface with stories, messaging, notifications, posts, and video experiences.",
-    "React / CSS / JavaScript",
-    "https://topline-irjw.onrender.com/",
+    "WEB EXPERIENCE",
+    "HSD Website",
+    "A responsive website experience designed to make information clear and easy to explore.",
+    "Web Development / Responsive UI",
+    "https://hsd-nine.vercel.app/",
   ],
 ];
 
 const graphicProjects = [
-  [
-    "01",
-    "IDENTITY",
-    "Creative Brand",
-    "A visual identity and digital experience combining graphic design, typography, and modern web development.",
-    "Branding / Design / Web",
-    "#contact",
-    soldadoLogo,
-    "brand",
-  ],
-  [
-    "02",
-    "POSTER",
-    "Visual Direction",
-    "Editorial artwork, campaign direction, and polished visual systems built for memorable brand moments.",
-    "Branding / Posters / Art Direction",
-    "#contact",
-    soldadoMark,
-    "poster",
-  ],
-  [
-    "03",
-    "LOGO",
-    "Mono Archive",
-    "A graphic identity study exploring typography, contrast, composition, and tactile digital layouts.",
-    "Identity / Typography / Layout",
-    "#contact",
-    soldadoMark,
-    "logo",
-  ],
-  [
-    "04",
-    "FLYER",
-    "Campaign Flyer",
-    "A promotional flyer concept balancing bold type, clear messaging, and a memorable visual rhythm.",
-    "Flyer / Typography / Art Direction",
-    "#contact",
-    soldadoLogo,
-    "flayer",
-  ],
+  ["01", "IDENTITY", "Brand Identity 01", "A polished visual identity built around a consistent, recognizable brand system.", "Branding / Typography / Layout", "#contact", brand1, "brand"],
+  ["02", "IDENTITY", "Brand Identity 02", "A strategic brand composition combining clear hierarchy, color, and visual personality.", "Branding / Typography / Layout", "#contact", brand2, "brand"],
+  ["03", "IDENTITY", "Brand Identity 03", "A cohesive identity concept designed to communicate confidence and strong brand recognition.", "Branding / Typography / Layout", "#contact", brand3, "brand"],
+  ["04", "IDENTITY", "Brand Identity 04", "A distinctive brand presentation with focused design language and balanced visual elements.", "Branding / Typography / Layout", "#contact", brand4, "brand"],
+  ["05", "FLYER", "Flyer Design 01", "A promotional flyer concept combining bold typography with clear event information.", "Flyer / Typography / Art Direction", "#contact", flyer1, "flyer"],
+  ["06", "FLYER", "Flyer Design 02", "A vibrant promotional layout designed for quick reading and memorable impact.", "Flyer / Typography / Art Direction", "#contact", flyer2, "flyer"],
+  ["07", "FLYER", "Flyer Design 03", "A balanced flyer composition created to present content with strong visual hierarchy.", "Flyer / Typography / Art Direction", "#contact", flyer3, "flyer"],
+  ["08", "FLYER", "Flyer Design 04", "A campaign-focused flyer with striking color, typography, and structured information.", "Flyer / Typography / Art Direction", "#contact", flyer4, "flyer"],
+  ["09", "FLYER", "Flyer Design 05", "A high-impact promotional design built for visibility across digital and print formats.", "Flyer / Typography / Art Direction", "#contact", flyer5, "flyer"],
+  ["10", "FLYER", "Flyer Design 06", "A clean marketing flyer combining a persuasive message with a modern visual system.", "Flyer / Typography / Art Direction", "#contact", flyer6, "flyer"],
+  ["11", "FLYER", "Flyer Design 07", "A polished promotional concept with focused imagery and engaging typography.", "Flyer / Typography / Art Direction", "#contact", flyer7, "flyer"],
+  ["12", "FLYER", "Flyer Design 08", "A visual campaign layout designed to communicate a clear offer with strong impact.", "Flyer / Typography / Art Direction", "#contact", flyer8, "flyer"],
+  ["13", "LOGO", "Logo Design 01", "A custom logo concept exploring originality, structure, and memorable visual form.", "Logo / Typography / Identity", "#contact", logo1, "logo"],
+  ["14", "LOGO", "Logo Design 02", "A distinctive brand mark with strong visual balance and scalable identity details.", "Logo / Typography / Identity", "#contact", logo2, "logo"],
+  ["15", "LOGO", "Logo Design 03", "A refined logo presentation built for consistency across print and digital applications.", "Logo / Typography / Identity", "#contact", logo3, "logo"],
+  ["16", "LOGO", "Logo Design 04", "A modern logo concept combining clear geometry with a recognizable visual identity.", "Logo / Typography / Identity", "#contact", logo4, "logo"],
+  ["17", "LOGO", "Logo Design 05", "A professional brand mark designed for clarity, flexibility, and lasting recognition.", "Logo / Typography / Identity", "#contact", logo5, "logo"],
+  ["18", "LOGO", "Logo Design 06", "A versatile logo identity developed with careful attention to typography and proportion.", "Logo / Typography / Identity", "#contact", logo6, "logo"],
+  ["19", "POSTER", "Poster Design 01", "An editorial poster concept with expressive composition and confident visual hierarchy.", "Poster / Typography / Art Direction", "#contact", poster1, "poster"],
+  ["20", "POSTER", "Poster Design 02", "A campaign poster pairing engaging imagery with clear, readable messaging.", "Poster / Typography / Art Direction", "#contact", poster2, "poster"],
+  ["21", "POSTER", "Poster Design 03", "A bold poster design created to capture attention and communicate a strong idea.", "Poster / Typography / Art Direction", "#contact", poster3, "poster"],
+  ["22", "POSTER", "Poster Design 04", "A carefully composed visual artwork balancing typography, image, and brand tone.", "Poster / Typography / Art Direction", "#contact", poster4, "poster"],
+  ["23", "POSTER", "Poster Design 05", "A striking poster concept developed for promotional and cultural communications.", "Poster / Typography / Art Direction", "#contact", poster5, "poster"],
+  ["24", "POSTER", "Poster Design 06", "A contemporary poster layout built around contrast, clarity, and visual momentum.", "Poster / Typography / Art Direction", "#contact", poster6, "poster"],
 ];
 
 const services = [
@@ -220,22 +231,60 @@ const designTools = [
   ["FX", "Kinetic Motion & SVG Vectors", "Bespoke Vector Morphing, Easing Curves, WebGL/Shader Staging", "97.5%", "#a855f7"],
 ];
 
+function LiveProjectPreview({ name, url }) {
+  const previewRef = useRef(null);
+  const [previewScale, setPreviewScale] = useState(0.25);
+
+  useEffect(() => {
+    const preview = previewRef.current;
+    if (!preview) return undefined;
+
+    const observer = new ResizeObserver(([entry]) => {
+      setPreviewScale(entry.contentRect.width / 1280);
+    });
+    observer.observe(preview);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <a
+      ref={previewRef}
+      className="project-art project-art-preview"
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Open ${name} live website`}
+      style={{ "--preview-scale": previewScale }}
+    >
+      <iframe
+        src={url}
+        title={`${name} live preview`}
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-popups"
+      />
+      <span className="project-preview-overlay">OPEN LIVE SITE ↗</span>
+    </a>
+  );
+}
+
 function Home() {
   const formRef = useRef(null);
   const [workCategory, setWorkCategory] = useState("web");
   const [graphicCategory, setGraphicCategory] = useState("all");
+  const [selectedProject, setSelectedProject] = useState(null);
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
+    user_name: "",
+    user_email: "",
     message: "",
   });
   const [isSending, setIsSending] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [feedbackType, setFeedbackType] = useState("success");
 
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_0n7u9ra";
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_o47h07g";
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "w9H1Onw0PA9CSEtYf";
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_baa293c";
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_d05al66";
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "VkSvyFvb73FH5-HJ6";
 
   const visibleProjects =
     workCategory === "web"
@@ -244,6 +293,22 @@ function Home() {
           ([, , , , , , , category]) =>
             graphicCategory === "all" || category === graphicCategory,
         );
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedProject(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -257,7 +322,7 @@ function Home() {
 
     if (formRef.current) {
       const avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-        formData.name || "Client",
+        formData.user_name || "Client",
       )}&background=random`;
       formRef.current.avatar.value = avatar;
     }
@@ -267,7 +332,7 @@ function Home() {
       .then(() => {
         setFeedbackType("success");
         setFeedback("Message sent successfully. Thank you for reaching out.");
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ user_name: "", user_email: "", message: "" });
         if (formRef.current) {
           formRef.current.reset();
         }
@@ -315,8 +380,13 @@ function Home() {
             <a className="button-primary" href="#contact">
               EXPLORE COLLABORATION <span>→</span>
             </a>
-            <a className="button-secondary" href="mailto:hello@kisimoni.dev">
-              ⌘ hello@kisimoni.dev
+            <a
+              className="button-secondary"
+              href={gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ⌘ kisimoniaubain@gmail.com
             </a>
           </div>
           <div className="stack-line">
@@ -453,7 +523,7 @@ function Home() {
           <div className="graphic-tabs" role="tablist" aria-label="Graphic design categories">
             {[
               ["all", "All"],
-              ["flayer", "Flayer Design"],
+              ["flyer", "Flyer Design"],
               ["poster", "Poster Design"],
               ["brand", "Brand Identity"],
               ["logo", "Logo Design"],
@@ -476,9 +546,34 @@ function Home() {
               <div className="terminal-bar">
                 <span>● ● ●</span> NODE.{id} // {type}
               </div>
-              <div className={`project-art art-${id}${image ? " has-image" : ""}`}>
-                {image ? <img src={image} alt={`${name} design`} /> : <i>{name}</i>}
-              </div>
+              {workCategory === "web" && image ? (
+                <a
+                  className="project-art project-art-preview project-art-image-preview"
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${name} live website`}
+                >
+                  <img src={image} alt={`${name} homepage preview`} />
+                  <span className="project-preview-overlay">OPEN LIVE SITE ↗</span>
+                </a>
+              ) : workCategory === "web" ? (
+                <LiveProjectPreview name={name} url={url} />
+              ) : image ? (
+                <button
+                  type="button"
+                  className={`project-art art-${id} has-image project-art-button`}
+                  onClick={() => setSelectedProject([id, type, name, text, tags, url, image])}
+                  aria-label={`View ${name} in full size`}
+                >
+                  <img src={image} alt={`${name} design`} />
+                  <span className="project-view-overlay">VIEW FULL SIZE ↗</span>
+                </button>
+              ) : (
+                <div className={`project-art art-${id}`}>
+                  <i>{name}</i>
+                </div>
+              )}
               <div className="project-info">
                 <small>
                   {id} / {type}
@@ -486,9 +581,19 @@ function Home() {
                 <h3>{name}</h3>
                 <p>{text}</p>
                 <span className="project-tags">{tags}</span>
-                <a href={url} target="_blank" rel="noreferrer">
-                  VIEW PROJECT ↗
-                </a>
+                {image && workCategory === "graphic" ? (
+                  <button
+                    type="button"
+                    className="project-view-button"
+                    onClick={() => setSelectedProject([id, type, name, text, tags, url, image])}
+                  >
+                    VIEW PROJECT ↗
+                  </button>
+                ) : (
+                  <a href={url} target="_blank" rel="noreferrer">
+                    VIEW PROJECT ↗
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -646,7 +751,13 @@ function Home() {
               Share a few details and I'll get back to you with the right next
               step for your project.
             </p>
-            <a href="mailto:hello@kisimoni.dev">hello@kisimoni.dev ↗</a>
+            <a
+              href={gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              kisimoniaubain@gmail.com ↗
+            </a>
             <small>● CURRENT QUEUE: OPEN FOR Q2-Q3 COLLABORATIONS</small>
           </div>
 
@@ -660,7 +771,7 @@ function Home() {
                 name="user_name"
                 type="text"
                 placeholder="Your name"
-                value={formData.name}
+                value={formData.user_name}
                 onChange={handleChange}
                 required
               />
@@ -673,7 +784,7 @@ function Home() {
                 name="user_email"
                 type="email"
                 placeholder="you@example.com"
-                value={formData.email}
+                value={formData.user_email}
                 onChange={handleChange}
                 required
               />
@@ -704,6 +815,34 @@ function Home() {
           </form>
         </div>
       </section>
+      {selectedProject && (
+        <div
+          className="project-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedProject[2]} design preview`}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedProject(null);
+          }}
+        >
+          <div className="project-lightbox-content">
+            <button
+              type="button"
+              className="project-lightbox-close"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close design preview"
+              autoFocus
+            >
+              ×
+            </button>
+            <img src={selectedProject[6]} alt={`${selectedProject[2]} design`} />
+            <div className="project-lightbox-caption">
+              <small>{selectedProject[0]} / {selectedProject[1]}</small>
+              <h3>{selectedProject[2]}</h3>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
