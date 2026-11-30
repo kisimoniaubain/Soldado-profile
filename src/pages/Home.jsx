@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y, Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import ThreeHeroScene from "../components/ThreeHeroScene";
+import "../styles/Cinematic.css";
 import me from "../assets/me.png";
 import soldyShopScreenshot from "../assets/sldy-shop.png";
 import brand1 from "../assets/Designs/brands/PSX_20260328_081914.jpg.jpeg";
@@ -351,7 +358,7 @@ function Home() {
     <main className="portfolio-main">
       <div className="hud-bar">
         <span>
-          <b>●</b> SYS.LOC // 45.5152° N, 122.6784° W
+          <b>●</b> CREATIVE ENGINEERING // BASED IN KENYA
         </span>
         <span className="release">PORTFOLIO_RELEASE // v2.5.0-PROD</span>
         <div>
@@ -363,6 +370,7 @@ function Home() {
         </div>
       </div>
       <section className="hero-section" id="home">
+        <ThreeHeroScene />
         <div className="hero-copy">
           <div className="telemetry-tag">
             ● HELLO..! <span>// STATUS: AVAILABLE</span>
@@ -540,9 +548,23 @@ function Home() {
             ))}
           </div>
         )}
-        <div className="project-grid">
+        <Swiper
+          className="project-swiper"
+          modules={[A11y, Navigation, Pagination]}
+          spaceBetween={22}
+          slidesPerView={1.08}
+          navigation
+          pagination={{ clickable: true }}
+          grabCursor
+          breakpoints={{
+            640: { slidesPerView: 1.55 },
+            960: { slidesPerView: 2.15 },
+            1280: { slidesPerView: 2.45 },
+          }}
+        >
           {visibleProjects.map(([id, type, name, text, tags, url, image]) => (
-            <article className="project-card" key={name}>
+            <SwiperSlide key={name}>
+              <article className="project-card">
               <div className="terminal-bar">
                 <span>● ● ●</span> NODE.{id} // {type}
               </div>
@@ -595,145 +617,11 @@ function Home() {
                   </a>
                 )}
               </div>
-            </article>
+              </article>
+            </SwiperSlide>
           ))}
-        </div>
-        {workCategory === "web" && (
-          <article className="stack-benchmark">
-            <div className="benchmark-grid-lines" aria-hidden="true" />
-            <div className="benchmark-scanner" aria-hidden="true" />
-            <div className="benchmark-header">
-              <div className="benchmark-title">
-                <span className="benchmark-live-dot" />
-                <div>
-                  <small>SYSTEM TELEMETRY // STACK BENCHMARK</small>
-                  <h3>WEB DEVELOPER PROFICIENCY METRICS</h3>
-                </div>
-              </div>
-              <div className="benchmark-summary">
-                <small>STACK AGGREGATE</small>
-                <strong>96.4 <span>/ 100</span></strong>
-                <b>ACTIVE // L5</b>
-              </div>
-            </div>
-            <div className="benchmark-body">
-              <div className="benchmark-tools">
-                {benchmarkTools.map(([id, name, role, score]) => (
-                  <div className="benchmark-tool" key={name}>
-                    <span className="benchmark-id">{id}</span>
-                    <div className="benchmark-tool-name">
-                      <strong>{name}</strong>
-                      <small>// {role}</small>
-                    </div>
-                    <div className="benchmark-bar">
-                      <span style={{ "--bar-width": `${score}%` }} />
-                    </div>
-                    <b className="benchmark-score">{score}%</b>
-                  </div>
-                ))}
-              </div>
-              <div className="benchmark-runtime">
-                <div className="benchmark-gauge" style={{ "--gauge-progress": "96.4%" }}>
-                  <span className="gauge-ring" />
-                  <strong>96%</strong>
-                  <small>FULL MASTERY</small>
-                </div>
-                <div className="runtime-stat">
-                  <small>VERSION CONTROL</small>
-                  <strong>Git &amp; GitHub Actions <b>98%</b></strong>
-                  <span>Branching // CI/CD // Releases</span>
-                </div>
-                <div className="runtime-stat">
-                  <small>RUNTIME EFFICIENCY</small>
-                  <strong>60 FPS Hardware Sync <b>99%</b></strong>
-                  <span>Lighthouse PWA Score: 100</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        )}
-        {workCategory === "graphic" && (
-          <article className="design-benchmark">
-            <div className="design-radar-glow" aria-hidden="true" />
-            <div className="design-header">
-              <div className="benchmark-title">
-                <span className="design-live-dot" />
-                <div>
-                  <small>SYSTEM TELEMETRY // CREATIVE DESIGN BENCHMARK</small>
-                  <h3>GRAPHIC DESIGN &amp; UI/UX TOOL MASTERY</h3>
-                </div>
-              </div>
-              <div className="design-summary">
-                <small>DESIGN FIDELITY</small>
-                <strong>97.8 <span>/ 100</span></strong>
-                <b>HAUTE CRAFT</b>
-              </div>
-            </div>
-            <div className="design-body">
-              <div className="design-radar" aria-label="Creative design proficiency radar">
-                <svg viewBox="0 0 500 424" role="img">
-                  <defs>
-                    <linearGradient id="designRadarFill" x1="0" x2="1" y1="0" y2="1">
-                      <stop offset="0" stopColor="#ff007a" stopOpacity=".45" />
-                      <stop offset=".6" stopColor="#a855f7" stopOpacity=".3" />
-                      <stop offset="1" stopColor="#fbbf24" stopOpacity=".2" />
-                    </linearGradient>
-                    <radialGradient id="designRadarGlow">
-                      <stop offset="0" stopColor="#f1e8ed" stopOpacity=".35" />
-                      <stop offset="1" stopColor="#faf8f9" stopOpacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="250" cy="212" r="140" fill="url(#designRadarGlow)" />
-                  <g className="radar-reticle">
-                    <circle cx="250" cy="212" r="148" fill="none" stroke="#f3eaee" strokeDasharray="14 26" />
-                    <circle cx="250" cy="212" r="158" fill="none" stroke="#fbbf24" strokeDasharray="4 16" />
-                  </g>
-                  <g className="radar-grid">
-                    {["250,188 271,200 271,224 250,236 229,224 229,200", "250,164 292,188 292,236 250,260 208,236 208,188", "250,140 312,176 312,248 250,284 188,248 188,176", "250,116 333,164 333,260 250,308 167,260 167,164", "250,92 354,152 354,272 250,332 146,272 146,152"].map((points) => <polygon key={points} points={points} />)}
-                    <line x1="250" y1="212" x2="250" y2="82" />
-                    <line x1="250" y1="212" x2="362" y2="147" />
-                    <line x1="250" y1="212" x2="362" y2="277" />
-                    <line x1="250" y1="212" x2="250" y2="342" />
-                    <line x1="250" y1="212" x2="138" y2="277" />
-                    <line x1="250" y1="212" x2="138" y2="147" />
-                  </g>
-                  <g className="radar-sweep">
-                    <path d="M250 212 L250 75 A137 137 0 0 1 350 122 Z" fill="url(#designRadarGlow)" />
-                    <line x1="250" y1="212" x2="250" y2="76" />
-                  </g>
-                  <polygon className="radar-proficiency" points="250,92 355,152 355,274 250,332 145,274 145,152" fill="url(#designRadarFill)" />
-                  <g className="radar-vertices" aria-hidden="true">
-                    <circle cx="250" cy="92" r="6" />
-                    <circle cx="355" cy="152" r="6" />
-                    <circle cx="355" cy="274" r="6" />
-                    <circle cx="250" cy="332" r="6" />
-                    <circle cx="145" cy="274" r="6" />
-                    <circle cx="145" cy="152" r="6" />
-                  </g>
-                </svg>
-                <span className="radar-label radar-top">FIGMA // UI/UX <b>98.5%</b></span>
-                <span className="radar-label radar-right-top">ILLUSTRATOR <b>99.0%</b></span>
-                <span className="radar-label radar-right-bottom">PHOTOSHOP <b>96.0%</b></span>
-                <span className="radar-label radar-bottom">BRAND IDENTITY <b>97.0%</b></span>
-                <span className="radar-label radar-left-bottom">HAUTE TYPO <b>98.0%</b></span>
-                <span className="radar-label radar-left-top">MOTION SVG <b>97.5%</b></span>
-              </div>
-              <div className="design-tools">
-                {designTools.map(([code, name, description, score, color]) => (
-                  <div className="design-tool" key={name}>
-                    <span className="design-tool-icon" style={{ "--tool-color": color }}>{code}</span>
-                    <div className="design-tool-copy">
-                      <strong>{name}</strong>
-                      <small>{description}</small>
-                      <div className="design-tool-bar"><span style={{ width: score, "--tool-color": color }} /></div>
-                    </div>
-                    <b style={{ color }}>{score}</b>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </article>
-        )}
+        </Swiper>
+
       </section>
 
       <section className="contact-section" id="contact">
