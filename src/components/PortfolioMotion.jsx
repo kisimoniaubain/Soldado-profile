@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -7,8 +7,6 @@ import "lenis/dist/lenis.css";
 gsap.registerPlugin(ScrollTrigger);
 
 function PortfolioMotion() {
-  const rootRef = useRef(null);
-
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return undefined;
@@ -85,7 +83,7 @@ function PortfolioMotion() {
           },
         );
       });
-    }, rootRef);
+    }, document.querySelector(".portfolio"));
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh, { once: true });
@@ -100,7 +98,7 @@ function PortfolioMotion() {
     };
   }, []);
 
-  return <div ref={rootRef} className="portfolio-motion-root" aria-hidden="true" />;
+  return null;
 }
 
 export default PortfolioMotion;
