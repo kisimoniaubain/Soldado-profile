@@ -325,8 +325,8 @@ function WorkScrollExperience({ projects, workCategory, onSelectProject }) {
       capsuleState.core.scale.setScalar(0.72 + opening * 0.8);
       capsuleState.halo.scale.setScalar(0.7 + opening * 0.48);
 
-      screenState.position.set(0, 0.2 + reveal * 0.16, -index * 12 - 1.1 + reveal * 3.4);
-      screenState.scale.setScalar(Math.max(0.001, reveal * 1.18 * (1 - retreat * 0.1)));
+      screenState.position.set(0, 0.2 + reveal * 0.16, -index * 12 - 1.1 + reveal * 2.2);
+      screenState.scale.setScalar(Math.max(0.001, reveal * 0.92 * (1 - retreat * 0.1)));
       screenState.rotation.y = (1 - reveal) * -0.16;
       screenState.rotation.x = (1 - reveal) * 0.08;
 
@@ -376,9 +376,8 @@ function WorkScrollExperience({ projects, workCategory, onSelectProject }) {
     resize();
 
     let progress = { value: 0 };
-    if (reducedMotion) {
-      updateScene(0);
-    } else {
+    updateScene(0);
+    if (!reducedMotion) {
       gsapContext = gsap.context(() => {
         gsap.to(progress, {
           value: 1,
