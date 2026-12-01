@@ -237,9 +237,12 @@ function WorkScrollExperience({ projects, workCategory, onSelectProject }) {
                     <img src={image} alt={name} />
                   )
                 ) : (
-                  <div className="work-browser-mockup">
-                    <div className="work-browser-bar"><i /><i /><i /><span>{url.startsWith("http") ? new URL(url).hostname.replace(/^www\./, "") : "SOLDADO / DESIGN ARCHIVE"}</span></div>
-                    <div className="work-browser-content"><small>DIGITAL EXPERIENCE / {id}</small><strong>{name}</strong><em>DESIGNED TO MOVE IDEAS FORWARD.</em><b>↗</b></div>
+                  <div className="work-live-preview">
+                    <div className="work-browser-mockup">
+                      <div className="work-browser-bar"><i /><i /><i /><span>{url.startsWith("http") ? new URL(url).hostname.replace(/^www\\./, "") : "SOLDADO / DESIGN ARCHIVE"}</span></div>
+                      <div className="work-browser-content"><small>DIGITAL EXPERIENCE / {id}</small><strong>{name}</strong><em>DESIGNED TO MOVE IDEAS FORWARD.</em><b>↗</b></div>
+                    </div>
+                    <iframe src={url} title={name + " live project preview"} loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups" />
                   </div>
                 )}
               </div>
