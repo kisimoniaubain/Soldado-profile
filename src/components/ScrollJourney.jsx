@@ -137,7 +137,7 @@ function ScrollJourney() {
             ease: "none",
             onUpdate: () => {
               const p = journey.progress;
-              camera.position.z = 12 - p * 31;
+              camera.position.z = 12 - p * 20;
               camera.position.y = 1.4 - Math.sin(p * Math.PI) * 2.2;
               camera.position.x = Math.sin(p * Math.PI * 1.4) * 1.05;
               camera.rotation.z = Math.sin(p * Math.PI * 1.2) * 0.035;
