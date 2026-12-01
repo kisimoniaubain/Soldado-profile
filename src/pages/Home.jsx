@@ -6,6 +6,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import ThreeHeroScene from "../components/ThreeHeroScene";
+import ScrollJourney from "../components/ScrollJourney";
 import "../styles/Cinematic.css";
 import me from "../assets/me.png";
 import soldyShopScreenshot from "../assets/sldy-shop.png";
@@ -420,6 +421,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <ScrollJourney />
       <section className="about-section content-section" id="about">
         <div className="section-label">01 / ABOUT</div>
         <div>
