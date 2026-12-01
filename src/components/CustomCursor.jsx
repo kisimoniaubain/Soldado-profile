@@ -61,8 +61,11 @@ function CustomCursor() {
         targetY += (bounds.top + bounds.height / 2 - targetY) * pull;
       }
 
-      pointerRef.current.targetX = event.clientX;
-      pointerRef.current.targetY = event.clientY;
+      const pointer = pointerRef.current;
+      pointer.velocityX = targetX - pointer.targetX;
+      pointer.velocityY = targetY - pointer.targetY;
+      pointer.targetX = targetX;
+      pointer.targetY = targetY;
       cursor.classList.add("is-visible");
       updateHoverTarget(event.target);
     };
@@ -90,8 +93,10 @@ function CustomCursor() {
         pointer.ringX += remainingX * 0.18;
         pointer.ringY += remainingY * 0.18;
       }
+      pointer.velocityX *= 0.82;
+      pointer.velocityY *= 0.82;
       const speed = Math.hypot(pointer.velocityX, pointer.velocityY);
-      const stretch = 1 + Math.min(speed * 0.025, 0.32);
+      const stretch = 1 + Math.min(speed * 0.012, 0.32);
       const squash = 1 / Math.sqrt(stretch);
       const angle = Math.atan2(pointer.velocityY, pointer.velocityX);
       dot.style.left = `${pointer.dotX}px`;
