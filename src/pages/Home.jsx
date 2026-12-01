@@ -1,10 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Navigation, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import ThreeHeroScene from "../components/ThreeHeroScene";
 import ScrollJourney from "../components/ScrollJourney";
 import WorkScrollExperience from "../components/WorkScrollExperience";
@@ -241,42 +236,6 @@ const designTools = [
   ["FX", "Kinetic Motion & SVG Vectors", "Bespoke Vector Morphing, Easing Curves, WebGL/Shader Staging", "97.5%", "#a855f7"],
 ];
 
-function LiveProjectPreview({ name, url }) {
-  const previewRef = useRef(null);
-  const [previewScale, setPreviewScale] = useState(0.25);
-
-  useEffect(() => {
-    const preview = previewRef.current;
-    if (!preview) return undefined;
-
-    const observer = new ResizeObserver(([entry]) => {
-      setPreviewScale(entry.contentRect.width / 1280);
-    });
-    observer.observe(preview);
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <a
-      ref={previewRef}
-      className="project-art project-art-preview"
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Open ${name} live website`}
-      style={{ "--preview-scale": previewScale }}
-    >
-      <iframe
-        src={url}
-        title={`${name} live preview`}
-        loading="lazy"
-        sandbox="allow-scripts allow-same-origin allow-popups"
-      />
-      <span className="project-preview-overlay">OPEN LIVE SITE ↗</span>
-    </a>
-  );
-}
 
 function Home() {
   const formRef = useRef(null);
