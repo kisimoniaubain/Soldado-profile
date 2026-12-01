@@ -95,13 +95,14 @@ function WorkScrollExperience({ projects, workCategory, onSelectProject }) {
         const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.68, 2), new THREE.MeshBasicMaterial({ color: 0x9cffff, wireframe: true }));
         const halo = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.018, 8, 96), new THREE.MeshBasicMaterial({ color: 0x00eaff, transparent: true, opacity: 0.7 }));
         capsule.add(shellA, shellB, core, halo);
-        capsule.position.set(0, 0.1, -i * 8 - 4);
+        capsule.position.set(0, 0.1, 8 - i * 8);
         capsule.rotation.z = Math.PI / 2;
         scene.add(capsule);
         capsules.push({ capsule, shellA, shellB, core, halo });
       }
 
       const stageNodes = [...stageHost.querySelectorAll("[data-work-stage]")];
+      const floorCounter = section.querySelector(".work-floor-indicator strong");
       const setProgress = (progress) => {
         const count = projects.length;
         const position = Math.min(progress * count, count - 0.0001);
@@ -134,7 +135,7 @@ function WorkScrollExperience({ projects, workCategory, onSelectProject }) {
         scene.fog.density = 0.027 - local * 0.009;
         cyanLight.intensity = 34 + Math.sin(progress * Math.PI * 5) * 8;
         violetLight.intensity = 22 + local * 18;
-        camera.position.z = 16 - position * 8;
+        camera.position.z = 12 - position * 8;
         camera.position.y = 1.35 - Math.sin(local * Math.PI) * 1.1;
         camera.position.x = Math.sin(position * 0.8) * 0.9;
         camera.rotation.z = Math.sin(position * 0.65) * 0.025;
