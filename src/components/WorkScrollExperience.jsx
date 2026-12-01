@@ -107,6 +107,7 @@ function WorkScrollExperience({ projects, workCategory, onSelectProject }) {
         const count = projects.length;
         const position = Math.min(progress * count, count - 0.0001);
         const active = Math.max(0, Math.floor(position));
+        if (floorCounter) floorCounter.textContent = String(active + 1).padStart(2, "0");
         const local = position - active;
         stageNodes.forEach((node, index) => {
           node.classList.toggle("is-active", index === active);
@@ -237,7 +238,7 @@ function WorkScrollExperience({ projects, workCategory, onSelectProject }) {
                   )
                 ) : (
                   <div className="work-browser-mockup">
-                    <div className="work-browser-bar"><i /><i /><i /><span>{new URL(url).hostname.replace(/^www\./, "")}</span></div>
+                    <div className="work-browser-bar"><i /><i /><i /><span>{url.startsWith("http") ? new URL(url).hostname.replace(/^www\./, "") : "SOLDADO / DESIGN ARCHIVE"}</span></div>
                     <div className="work-browser-content"><small>DIGITAL EXPERIENCE / {id}</small><strong>{name}</strong><em>DESIGNED TO MOVE IDEAS FORWARD.</em><b>↗</b></div>
                   </div>
                 )}
