@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Navigation, Pagination } from "swiper/modules";
@@ -7,6 +7,8 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import ThreeHeroScene from "../components/ThreeHeroScene";
 import ScrollJourney from "../components/ScrollJourney";
+import WorkScrollExperience from "../components/WorkScrollExperience";
+import "../styles/WorkExperience.css";
 import "../styles/Cinematic.css";
 import me from "../assets/me.png";
 import soldyShopScreenshot from "../assets/sldy-shop.png";
@@ -294,13 +296,16 @@ function Home() {
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_d05al66";
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "VkSvyFvb73FH5-HJ6";
 
-  const visibleProjects =
-    workCategory === "web"
-      ? projects
-      : graphicProjects.filter(
-          ([, , , , , , , category]) =>
-            graphicCategory === "all" || category === graphicCategory,
-        );
+  const visibleProjects = useMemo(
+    () =>
+      workCategory === "web"
+        ? projects
+        : graphicProjects.filter(
+            ([, , , , , , , category]) =>
+              graphicCategory === "all" || category === graphicCategory,
+          ),
+    [workCategory, graphicCategory],
+  );
 
   useEffect(() => {
     if (!selectedProject) return undefined;
@@ -550,79 +555,7 @@ function Home() {
             ))}
           </div>
         )}
-        <Swiper
-          className="project-swiper"
-          modules={[A11y, Navigation, Pagination]}
-          spaceBetween={22}
-          slidesPerView={1.08}
-          navigation
-          pagination={{ clickable: true }}
-          grabCursor
-          breakpoints={{
-            640: { slidesPerView: 1.55 },
-            960: { slidesPerView: 2.15 },
-            1280: { slidesPerView: 2.45 },
-          }}
-        >
-          {visibleProjects.map(([id, type, name, text, tags, url, image]) => (
-            <SwiperSlide key={name}>
-              <article className="project-card">
-              <div className="terminal-bar">
-                <span>● ● ●</span> NODE.{id} // {type}
-              </div>
-              {workCategory === "web" && image ? (
-                <a
-                  className="project-art project-art-preview project-art-image-preview"
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open ${name} live website`}
-                >
-                  <img src={image} alt={`${name} homepage preview`} />
-                  <span className="project-preview-overlay">OPEN LIVE SITE ↗</span>
-                </a>
-              ) : workCategory === "web" ? (
-                <LiveProjectPreview name={name} url={url} />
-              ) : image ? (
-                <button
-                  type="button"
-                  className={`project-art art-${id} has-image project-art-button`}
-                  onClick={() => setSelectedProject([id, type, name, text, tags, url, image])}
-                  aria-label={`View ${name} in full size`}
-                >
-                  <img src={image} alt={`${name} design`} />
-                  <span className="project-view-overlay">VIEW FULL SIZE ↗</span>
-                </button>
-              ) : (
-                <div className={`project-art art-${id}`}>
-                  <i>{name}</i>
-                </div>
-              )}
-              <div className="project-info">
-                <small>
-                  {id} / {type}
-                </small>
-                <h3>{name}</h3>
-                <p>{text}</p>
-                <span className="project-tags">{tags}</span>
-                {image && workCategory === "graphic" ? (
-                  <button
-                    type="button"
-                    className="project-view-button"
-                    onClick={() => setSelectedProject([id, type, name, text, tags, url, image])}
-                  >
-                    VIEW PROJECT ↗
-                  </button>
-                ) : (
-                  <a href={url} target="_blank" rel="noreferrer">
-                    VIEW PROJECT ↗
-                  </a>
-                )}
-              </div>
-              </article>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        <WorkScrollExperience projects={visibleProjects} workCategory={workCategory} onSelectProject={setSelectedProject} />
 
       </section>
 
