@@ -156,6 +156,14 @@ const projects = [
     "Web Development / Responsive UI",
     "https://hsd-nine.vercel.app/",
   ],
+  [
+    "07",
+    "DIGITAL MARKETPLACE",
+    "ORBIT",
+    "A curated marketplace for discovering premium website templates and digital design resources.",
+    "Web Development / Marketplace / Responsive UI",
+    "https://orbit-6ybf.onrender.com/",
+  ],
 ];
 
 const graphicProjects = [
