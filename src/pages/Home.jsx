@@ -164,6 +164,14 @@ const projects = [
     "Web Development / Marketplace / Responsive UI",
     "https://orbit-6ybf.onrender.com/",
   ],
+  [
+    "08",
+    "ORGANIZATION WEBSITE",
+    "KAA Africa",
+    "An organization website presenting KAA Africa and its work through a responsive web experience.",
+    "Web Development / Responsive UI",
+    "https://kaa-africa.onrender.com/",
+  ],
 ];
 
 const graphicProjects = [
